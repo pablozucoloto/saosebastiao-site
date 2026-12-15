@@ -109,32 +109,49 @@ p+p{margin-top:.8rem}
 .selo-anos small{opacity:.75;margin-top:.4rem}
 .icone-tile{aspect-ratio:1;border-radius:var(--raio);background:var(--sol);color:var(--marinho);display:grid;place-items:center;margin-bottom:1rem}
 .insta{background:linear-gradient(180deg,var(--fundo),#fff)}
-.insta-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:4rem;align-items:center}
-.insta-id{display:flex;align-items:center;gap:1rem;margin-bottom:1.6rem}
+.insta-topo{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.insta-id{display:flex;align-items:center;gap:1rem;margin-bottom:1.4rem}
 .insta-id img{border-radius:50%;padding:3px;background:linear-gradient(45deg,var(--sol),var(--ouro),var(--azul-m))}
 .insta-id strong{display:block;font-family:Outfit;font-size:1.2rem}
 .insta-id span{color:var(--cinza);font-size:.9rem}
-.insta-perfil p{color:var(--cinza);margin-bottom:1.8rem;max-width:40ch}
-.btn-insta{background:var(--azul);color:#fff}
+.insta-perfil h2{max-width:none}
+.insta-perfil p{color:var(--cinza);max-width:52ch}
+.btn-insta{background:var(--azul);color:#fff;flex-shrink:0}
 .btn-insta:hover{box-shadow:0 8px 20px rgba(6,38,154,.3)}
-.insta-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;align-items:start;padding-bottom:3rem}
-.post{position:relative;display:block;border-radius:20px;overflow:hidden;aspect-ratio:4/5;box-shadow:var(--sombra);text-decoration:none;background:var(--azul)}
-.post:nth-child(even){margin-top:3rem;margin-bottom:-3rem}
-.post img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.post span{position:absolute;left:0;right:0;bottom:0;padding:2.5rem 1rem 1rem;background:linear-gradient(transparent,rgba(4,26,107,.9));color:#fff;font-weight:600;font-size:.9rem}
-.post:hover img{transform:scale(1.05)}
+.insta-grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem}
+.post{display:block;text-decoration:none;color:var(--tinta)}
+.post-img{display:block;border-radius:18px;overflow:hidden;aspect-ratio:4/5;box-shadow:var(--sombra);background:var(--azul)}
+.post-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.post:hover .post-img img{transform:scale(1.04)}
+.post-leg{display:block;margin-top:.7rem;font-weight:600;font-size:.95rem}
+.mono{width:42px;height:42px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--sol) 0 50%,var(--azul-m) 50% 100%);border:2px solid #fff;box-shadow:0 0 0 2px var(--marinho);color:#fff;font-family:Outfit;font-weight:900;font-style:italic;font-size:1rem;letter-spacing:-.04em;text-shadow:0 1px 2px rgba(4,26,107,.6)}
+.insta + .secao{padding-top:0}
 
 @media (max-width:900px){
   .menu-btn{display:block}
   .menu{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:1rem;padding:1.5rem 4%;background:var(--azul);display:none}
   .menu.aberto{display:flex}
   .hero-in,.duas,.campanha,.lojas,.horarios{grid-template-columns:1fr}
-  .hero-foto{max-height:420px}
   .dias{grid-template-columns:1fr}
   .servicos{grid-template-columns:repeat(2,minmax(0,1fr))}
   .servico{overflow-wrap:anywhere}
-  .insta-in{grid-template-columns:1fr;gap:2.5rem} .insta-grade{gap:.8rem;padding-bottom:2rem} .post:nth-child(even){margin-top:2rem;margin-bottom:-2rem}
+  .insta-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  .insta-topo{align-items:flex-start}
+  .hero{padding-top:3rem}
+  .hero-foto{aspect-ratio:16/10;border-radius:24px 24px 24px 64px}
+  .numeros{margin-top:2.5rem}
+  .numeros li{padding:1.4rem .4rem 1.4rem 0}
+  .numeros strong{font-size:1.9rem}
+  .numeros span{display:block;font-size:.8rem;line-height:1.3}
   .campanha{padding:2.2rem}
   .secao{padding:4rem 0}
+  .insta + .secao{padding-top:0}
+  .selo-anos{aspect-ratio:auto;padding:3rem 1.5rem}
+}
+@media (min-width:601px) and (max-width:900px){
+  .insta-grade{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .lojas,.horarios{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-foto{aspect-ratio:21/9}
+  .servico .foto-ph,.icone-tile{aspect-ratio:16/10}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
