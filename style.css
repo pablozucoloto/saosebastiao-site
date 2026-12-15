@@ -41,7 +41,28 @@ p+p{margin-top:.8rem}
 .selo{display:inline-block;background:rgba(255,255,255,.12);padding:.35rem .9rem;border-radius:999px;font-size:.85rem;margin-bottom:1.4rem}
 .lead{font-size:1.15rem;opacity:.9;margin:1.4rem 0 2rem;max-width:46ch}
 .acoes{display:flex;flex-wrap:wrap;gap:.8rem}
-.hero-foto{aspect-ratio:4/5;border-radius:28px 28px 28px 120px}
+.hero-logo{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem;min-height:480px}
+.hl-orbita{position:absolute;top:50%;left:50%;width:420px;height:420px;margin:-250px 0 0 -210px;border-radius:50%;border:1.5px dashed rgba(252,229,23,.35);animation:hl-gira 40s linear infinite,hl-surge 1.2s .2s both}
+.hl-o2{width:520px;height:520px;margin:-300px 0 0 -260px;border:1px solid rgba(255,255,255,.12);animation:hl-gira 60s linear infinite reverse,hl-surge 1.2s .4s both}
+.hl-selo{position:relative;width:280px;height:280px;overflow:visible;filter:drop-shadow(0 24px 40px rgba(2,12,60,.45));animation:hl-flutua 6s 2.6s ease-in-out infinite}
+.hl-aro{stroke-dasharray:541;stroke-dashoffset:541;transform:rotate(-90deg);transform-origin:center;animation:hl-traco 1.2s .1s cubic-bezier(.65,0,.35,1) forwards}
+.hl-m1{transform:translate(-110px,-110px);animation:hl-entra 1s .6s cubic-bezier(.2,.8,.2,1) forwards}
+.hl-m2{transform:translate(110px,110px);animation:hl-entra 1s .75s cubic-bezier(.2,.8,.2,1) forwards}
+.hl-luz{transform:skewX(-20deg);animation:hl-brilha 7s 2.4s ease-in-out infinite}
+.hl-s{font-family:Outfit,sans-serif;font-weight:900;font-style:italic;font-size:92px;fill:#fff;stroke:#041A6B;stroke-width:5;paint-order:stroke;opacity:0;transform-box:fill-box;transform-origin:center;animation:hl-pop .6s cubic-bezier(.3,1.6,.5,1) forwards}
+.hl-s1{animation-delay:1.25s}
+.hl-s2{animation-delay:1.4s}
+.hl-nome{position:relative;text-align:center;font-family:Outfit,sans-serif;color:#fff;text-transform:uppercase;line-height:1;clip-path:inset(-30px 100% -30px -30px);animation:hl-revela 1s 1.7s cubic-bezier(.65,0,.35,1) forwards}
+.hl-nome small{display:block;font-weight:600;font-size:.8rem;letter-spacing:.55em;margin-bottom:.4rem;opacity:.85}
+.hl-nome strong{display:block;font-weight:900;font-style:italic;font-size:clamp(1.9rem,3.4vw,2.8rem);letter-spacing:-.01em;text-shadow:0 4px 18px rgba(2,12,60,.35)}
+@keyframes hl-traco{to{stroke-dashoffset:0}}
+@keyframes hl-entra{to{transform:none}}
+@keyframes hl-pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes hl-revela{to{clip-path:inset(-30px -30px -30px -30px)}}
+@keyframes hl-surge{from{opacity:0;scale:.85}to{opacity:1;scale:1}}
+@keyframes hl-gira{to{rotate:360deg}}
+@keyframes hl-flutua{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes hl-brilha{0%{transform:skewX(-20deg) translateX(0)}35%,100%{transform:skewX(-20deg) translateX(320px)}}
 .numeros{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:4rem;border-top:1px solid rgba(255,255,255,.2)}
 .numeros li{padding:1.8rem 0}
 .numeros strong{display:block;font-family:Outfit;font-size:2.4rem;font-weight:900;color:var(--sol);line-height:1}
@@ -138,7 +159,11 @@ p+p{margin-top:.8rem}
   .insta-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
   .insta-topo{align-items:flex-start}
   .hero{padding-top:3rem}
-  .hero-foto{aspect-ratio:16/10;border-radius:24px 24px 24px 64px}
+  .hero-logo{min-height:0;padding:4.5rem 0 1rem}
+  .hl-selo{width:200px;height:200px}
+  .hl-orbita{width:250px;height:250px;top:calc(4.5rem + 100px);margin:-125px 0 0 -125px}
+  .hl-o2{width:310px;height:310px;margin:-155px 0 0 -155px}
+  .hero-in{gap:1rem}
   .numeros{margin-top:2.5rem}
   .numeros li{padding:1.4rem .4rem 1.4rem 0}
   .numeros strong{font-size:1.9rem}
@@ -151,7 +176,6 @@ p+p{margin-top:.8rem}
 @media (min-width:601px) and (max-width:900px){
   .insta-grade{grid-template-columns:repeat(4,minmax(0,1fr))}
   .lojas,.horarios{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hero-foto{aspect-ratio:21/9}
   .servico .foto-ph,.icone-tile{aspect-ratio:16/10}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto;animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
